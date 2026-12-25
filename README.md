@@ -6,16 +6,22 @@ Research code that tests indicator combinations, scalping, and random-entry stat
 
 | Path | Contents |
 |---|---|
+| `market_state_*.json` | Latest weekly market-state data (overwritten every Sunday) |
+| `results/YYYY/MM/` | Past weekly results, one set per week, named by the last trading day |
+| `weekly/` | Everything the Sunday refresh runs: download, indicator calculation, publishing scripts, and the two `out/ml_*.json` inputs it reads |
+| `research/` | Earlier research the dashboard grew out of. Not used by the weekly refresh |
+
+Inside `research/` (run its scripts from that folder):
+
+| Path | Contents |
+|---|---|
 | `download.py`, `conditions.py`, `scan.py` | Price download (Yahoo, Naver Finance), indicator conditions, indicator-combination scan |
 | `profit.py`, `intraday_scan.py`, `scalp.py`, `bf_*.py` | Profit simulation, 1-minute and 5-minute surge chasing, brute-force scalping search |
 | `ml_state.py`, `ml_intra.py`, `ml_extra.py` | Learning which states were most profitable for randomly timed entries |
 | `out/*.json` | Result summaries of the searches above |
 | `site/` | Research results page and its data |
-| `market_state.py` | Market-state indicators, composite score, and index returns after past days in the same position |
-| `market_state_*.json` | Latest weekly market-state data (overwritten every Sunday) |
-| `results/YYYY/MM/` | Past weekly results, one set per week, named by the last trading day |
+| `market_state.py` | Market-state calculation (same file as `weekly/market_state.py`) |
 | `state/page/` | Dashboard page generator (`build.py`) |
-| `weekly/` | Self-contained bundle used for the Sunday refresh |
 | `skills/eli5/` | Skill for explaining things to non-specialists |
 
 ## Weekly refresh
@@ -35,7 +41,7 @@ Every Sunday a scheduled run recalculates the market state through the last Frid
 
 `weekly/publish_git.py` copies the output of `refresh.py` into this layout.
 
-`download.py`, `conditions.py`, `scan.py` and `market_state.py` in `weekly/` are copies of the top-level files. Change both when the calculation changes.
+`download.py`, `conditions.py`, `scan.py` and `market_state.py` in `weekly/` are the ones the refresh uses; `research/` holds identical copies for the research scripts. Change both when the calculation changes.
 
 ## Notes
 
@@ -51,16 +57,22 @@ These are statistics computed from past prices, not investment advice. The stock
 
 | 경로 | 내용 |
 |---|---|
+| `market_state_*.json` | 최신 주간 시장 상태 데이터(매주 일요일에 덮어씀) |
+| `results/YYYY/MM/` | 지난 주간 결과. 주마다 한 묶음이며 파일 이름은 마지막 거래일 |
+| `weekly/` | 일요일 갱신이 실행하는 전부: 시세 수집, 지표 계산, 발행 스크립트, 그리고 계산이 읽는 `out/ml_*.json` 두 개 |
+| `research/` | 대시보드의 바탕이 된 예전 연구. 주간 갱신에는 쓰이지 않음 |
+
+`research/` 안(스크립트는 그 폴더에서 실행):
+
+| 경로 | 내용 |
+|---|---|
 | `download.py`, `conditions.py`, `scan.py` | 시세 수집(Yahoo, 네이버 금융), 지표 조건, 지표 조합 탐색 |
 | `profit.py`, `intraday_scan.py`, `scalp.py`, `bf_*.py` | 실제 손익 시뮬레이션, 1분·5분 급등 추격, 단타 전수 탐색 |
 | `ml_state.py`, `ml_intra.py`, `ml_extra.py` | 무작위 진입 매매에서 이익이 큰 상태를 학습 |
 | `out/*.json` | 위 탐색의 결과 요약 |
 | `site/` | 연구 결과 페이지("지표 조합 승률 탐색")와 그 데이터 |
-| `market_state.py` | 시장 상태 지표, 종합 점수, 과거 같은 위치 이후의 수익률 계산 |
-| `market_state_*.json` | 최신 주간 시장 상태 데이터(매주 일요일에 덮어씀) |
-| `results/YYYY/MM/` | 지난 주간 결과. 주마다 한 묶음이며 파일 이름은 마지막 거래일 |
+| `market_state.py` | 시장 상태 계산(`weekly/market_state.py`와 같은 파일) |
 | `state/page/` | 대시보드 페이지 생성기(`build.py`) |
-| `weekly/` | 매주 일요일 갱신에 쓰는 독립 실행 묶음 |
 | `skills/eli5/` | 비전문가용 설명 스킬 |
 
 ## 주간 갱신
@@ -80,7 +92,7 @@ cd weekly && python3 refresh.py
 
 `weekly/publish_git.py`가 `refresh.py`의 출력을 이 구조로 복사합니다.
 
-`weekly/`의 `download.py`, `conditions.py`, `scan.py`, `market_state.py`는 최상위 폴더의 같은 파일을 복사한 것입니다. 계산을 바꾸면 양쪽을 함께 고칩니다.
+주간 갱신은 `weekly/`의 `download.py`, `conditions.py`, `scan.py`, `market_state.py`를 씁니다. `research/`에는 연구 스크립트용으로 같은 내용의 사본이 있습니다. 계산을 바꾸면 양쪽을 함께 고칩니다.
 
 ## 주의
 
