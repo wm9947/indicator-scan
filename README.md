@@ -47,6 +47,12 @@ Every Sunday a scheduled run recalculates the market state through the last Frid
 
 These are statistics computed from past prices, not investment advice. The stock panel holds only currently listed stocks, so it has survivorship bias. Downloaded prices (`data/`) are not stored in the repository.
 
+## Support
+
+If the code or data here is useful to you, you can support its upkeep with a coffee. Support is for maintaining the code and data, not for investment advice.
+
+<a href="https://buymeacoffee.com/dan.park"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48"></a>
+
 ---
 
 # indicator-scan (한국어)
@@ -97,3 +103,9 @@ cd weekly && python3 refresh.py
 ## 주의
 
 과거 시세로 계산한 통계이며 투자 권유가 아닙니다. 종목 패널은 현재 상장 종목만 담아 생존 편향이 있습니다. 내려받은 시세(`data/`)는 저장소에 넣지 않습니다.
+
+## 후원
+
+이 코드와 데이터가 도움이 되었다면 커피 한 잔으로 유지 작업을 후원하실 수 있습니다. 후원은 코드와 데이터 유지에 대한 것이며 투자 조언의 대가가 아닙니다.
+
+<a href="https://buymeacoffee.com/dan.park"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48"></a>
