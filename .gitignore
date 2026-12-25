@@ -13,3 +13,4 @@ weekly_bundle.zip
 state/page/doc_*.json
 skills/*.skill
 node_modules/
+state/*.json

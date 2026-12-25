@@ -12,7 +12,9 @@ Research code that tests indicator combinations, scalping, and random-entry stat
 | `out/*.json` | Result summaries of the searches above |
 | `site/` | Research results page and its data |
 | `market_state.py` | Market-state indicators, composite score, and index returns after past days in the same position |
-| `state/` | Dashboard data (`*.json`) and the page generator (`page/build.py`) |
+| `market_state_*.json` | Latest weekly market-state data (overwritten every Sunday) |
+| `results/YYYY/MM/` | Past weekly results, one set per week, named by the last trading day |
+| `state/page/` | Dashboard page generator (`build.py`) |
 | `weekly/` | Self-contained bundle used for the Sunday refresh |
 | `skills/eli5/` | Skill for explaining things to non-specialists |
 
@@ -23,6 +25,15 @@ cd weekly && python3 refresh.py
 ```
 
 Downloads prices from scratch and writes five JSON files to `weekly/state/`: `summary`, `indicators`, `zones`, `history`, `analogs`. It needs `pandas`, `numpy` and `requests`, and connects to `query1`/`query2.finance.yahoo.com` and `fchart.stock.naver.com`. It exits with an error if too few stocks were downloaded or the last trading day is more than 10 days old.
+
+## Weekly results
+
+Every Sunday a scheduled run recalculates the market state through the last Friday close, updates the dashboard, and commits the results here.
+
+- Latest: `market_state_summary.json`, `market_state_indicators.json`, `market_state_zones.json`, `market_state_history.json`, `market_state_analogs.json` in the repository root.
+- Archive: `results/YYYY/MM/<last trading day>_{summary,indicators,zones,analogs}.json`. `history` is left out of the archive because each week's file already holds the last three years.
+
+`weekly/publish_git.py` copies the output of `refresh.py` into this layout.
 
 `download.py`, `conditions.py`, `scan.py` and `market_state.py` in `weekly/` are copies of the top-level files. Change both when the calculation changes.
 
@@ -46,7 +57,9 @@ These are statistics computed from past prices, not investment advice. The stock
 | `out/*.json` | 위 탐색의 결과 요약 |
 | `site/` | 연구 결과 페이지("지표 조합 승률 탐색")와 그 데이터 |
 | `market_state.py` | 시장 상태 지표, 종합 점수, 과거 같은 위치 이후의 수익률 계산 |
-| `state/` | 대시보드 데이터(`*.json`)와 페이지 생성기(`page/build.py`) |
+| `market_state_*.json` | 최신 주간 시장 상태 데이터(매주 일요일에 덮어씀) |
+| `results/YYYY/MM/` | 지난 주간 결과. 주마다 한 묶음이며 파일 이름은 마지막 거래일 |
+| `state/page/` | 대시보드 페이지 생성기(`build.py`) |
 | `weekly/` | 매주 일요일 갱신에 쓰는 독립 실행 묶음 |
 | `skills/eli5/` | 비전문가용 설명 스킬 |
 
@@ -57,6 +70,15 @@ cd weekly && python3 refresh.py
 ```
 
 시세를 처음부터 새로 받아 `weekly/state/`에 `summary`, `indicators`, `zones`, `history`, `analogs` 다섯 개의 JSON을 만듭니다. `pandas`, `numpy`, `requests`가 필요하고, `query1`/`query2.finance.yahoo.com`과 `fchart.stock.naver.com`에 접속합니다. 내려받은 종목이 너무 적거나 마지막 거래일이 10일보다 오래되면 실패로 끝납니다.
+
+## 주간 결과
+
+매주 일요일 예약 작업이 직전 금요일 종가까지의 시장 상태를 다시 계산해 대시보드를 갱신하고, 결과를 이 저장소에 커밋합니다.
+
+- 최신: 저장소 루트의 `market_state_summary.json`, `market_state_indicators.json`, `market_state_zones.json`, `market_state_history.json`, `market_state_analogs.json`.
+- 보관: `results/YYYY/MM/<마지막 거래일>_{summary,indicators,zones,analogs}.json`. `history`는 매주 파일에 최근 3년치가 통째로 들어 있어 보관본에서 뺍니다.
+
+`weekly/publish_git.py`가 `refresh.py`의 출력을 이 구조로 복사합니다.
 
 `weekly/`의 `download.py`, `conditions.py`, `scan.py`, `market_state.py`는 최상위 폴더의 같은 파일을 복사한 것입니다. 계산을 바꾸면 양쪽을 함께 고칩니다.
 
